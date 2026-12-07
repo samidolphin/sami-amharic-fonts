@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b4e">
+<title>Sami Amharic Fonts Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800;900&family=Noto+Serif+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102b4e;--blue:#1769aa;--gold:#e6b84a;--paper:#eef3f8;--ink:#17283c;--line:#dce5ed}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,'Noto Sans Ethiopic',sans-serif}
+header{background:linear-gradient(120deg,#0b203b,#145b91);color:#fff;padding:20px 16px 24px}
+.head{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:var(--gold);color:#142b45;display:grid;place-items:center;font-size:26px;font-weight:900}
+h1{font-size:clamp(21px,4vw,30px);margin:0}header p{margin:5px 0 0;color:#d8e8f6;font-size:13px}.version{font-size:12px;border:1px solid #ffffff55;border-radius:30px;padding:8px 12px}
+nav{max-width:1200px;margin:14px auto 0;display:flex;gap:8px;overflow:auto}
+.tab{white-space:nowrap;background:#ffffff18;color:white;border:1px solid #ffffff30;padding:9px 14px;border-radius:30px;cursor:pointer}.tab.active{background:#fff;color:var(--navy)}
+main{max-width:1200px;margin:20px auto;padding:0 15px 38px}.layout{display:grid;grid-template-columns:380px 1fr;gap:17px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 8px 24px #183b5a0a}
+h2{font-size:16px;margin:0 0 13px;color:var(--navy)}h3{font-size:14px;color:var(--navy);margin:17px 0 9px}
+label{display:block;font-size:12px;font-weight:700;margin:11px 0 6px}
+textarea,input,select{width:100%;border:1px solid #d6e0e9;border-radius:9px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff;outline:none}
+textarea{min-height:88px;resize:vertical;line-height:1.8}input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{min-width:0}
+input[type=color]{height:40px;padding:3px}input[type=range]{padding:0;accent-color:var(--blue)}
+.check{display:flex;align-items:center;gap:7px;font-size:12px;margin:10px 0}.check input{width:auto}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;transition:.15s}button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf2f9;color:#164d78}.dark{background:var(--navy);color:white}.gold{background:#f7edcf;color:#77540b}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.actions button{flex:1}
+/* Virtual Keyboard Bar */
+.keyboard-bar{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px;background:#f4f7fb;padding:8px;border-radius:8px;border:1px solid #dce5ed}
+.key-btn{background:#fff;border:1px solid #cbd5e1;padding:4px 8px;font-size:13px;border-radius:5px;cursor:pointer;font-weight:600}
+.key-btn:hover{background:var(--blue);color:#fff}
+.canvas-wrap{background:#e7edf3;border-radius:13px;padding:14px;min-height:410px;display:grid;place-items:center;overflow:auto}
+#artboard{width:min(100%,760px);aspect-ratio:1.6;background:#fff;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8%;overflow:hidden;box-shadow:0 10px 28px #0b203b20;text-align:center}
+#artboard:before{content:"";position:absolute;inset:14px;border:1px solid #ffffff70;pointer-events:none}
+#mainText{position:relative;z-index:2;white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Noto Sans Ethiopic',sans-serif;font-size:42px;font-weight:800;line-height:1.5;color:#fff;text-shadow:0 2px 3px #0005}
+#subText{position:relative;z-index:2;margin-top:16px;font-size:15px;color:#fff;white-space:pre-wrap}
+#artboard.goldbg{background:linear-gradient(135deg,#102b4e,#1b5275 55%,#b17a12)}
+#artboard.bluebg{background:linear-gradient(135deg,#071b36,#1769aa)}
+#artboard.lightbg{background:linear-gradient(135deg,#fff,#dceaf5)}
+#artboard.lightbg #mainText,#artboard.lightbg #subText{color:#102b4e;text-shadow:none}
+#artboard.sunset{background:linear-gradient(135deg,#572d45,#c46a3c,#e6b84a)}
+#artboard.plain{background:#fff}#artboard.plain #mainText,#artboard.plain #subText{color:#17283c;text-shadow:none}
+#artboard.glow #mainText{text-shadow:0 0 8px #ffe08a,0 0 18px #e6b84a,0 3px 4px #0008}
+#artboard.threeD #mainText{text-shadow:1px 1px 0 #a66d18,2px 2px 0 #a66d18,3px 3px 0 #80500c,4px 4px 0 #603b08,5px 7px 8px #0008}
+#artboard.outline #mainText{-webkit-text-stroke:1.4px #e6b84a;text-shadow:2px 3px 4px #0008}
+#artboard .ornament{position:absolute;color:#ffffff70;font-size:clamp(24px,5vw,50px);z-index:1}
+#artboard .o1{top:7%;left:8%}#artboard .o2{bottom:7%;right:8%}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.preset{background:#fff;border:1px solid var(--line);color:var(--ink);padding:8px 5px;font-size:12px;cursor:pointer}.preset.active{border:2px solid var(--blue);padding:7px 4px;background:#f4f9ff}
+.fontlist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.fontcard{background:white;border:1px solid var(--line);border-radius:10px;padding:9px;text-align:left;color:var(--ink);cursor:pointer}.fontcard b{font-size:11px;display:block;color:#52677b;margin-bottom:5px}.fontcard span{font-size:19px}
+.smallnote{font-size:11px;line-height:1.65;color:#6b7e90;margin:10px 0 0}
+.section{display:none}.section.active{display:block}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.gallerycard{border:1px solid var(--line);border-radius:12px;padding:12px;background:white}.gallerycard .sample{height:90px;display:grid;place-items:center;border-radius:8px;margin-bottom:8px;font-size:24px;font-weight:800;overflow:hidden}
+footer{text-align:center;color:#74869a;font-size:11px;padding:15px 15px 24px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.canvas-wrap{min-height:280px}#artboard{width:100%}.version{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <div class="brand">
+   <div class="logo">ሳ</div>
+   <div><h1>Sami Amharic Fonts Studio</h1><p>የአማርኛ ፎንት • የጽሑፍ ዲዛይን • ፖስተር ስቱዲዮ</p></div>
+  </div>
+  <span class="version">VERSION 2.0 (Pro)</span>
+ </div>
+ <nav>
+  <button class="tab active" data-tab="studio">✍️ ዲዛይን ስቱዲዮ</button>
+  <button class="tab" data-tab="fonts">🔤 ፎንት ላይብረሪ</button>
+  <button class="tab" data-tab="templates">🎨 ቴምፕሌቶች</button>
+ </nav>
+</header>
+
+<main>
+<!-- 1. STUDIO SECTION -->
+<section class="section active" id="studio">
+<div class="layout">
+ <aside class="panel">
+  <h2>✍️ የጽሑፍ ማስተካከያ</h2>
+  <label for="textInput">ዋና ጽሑፍ</label>
+  <textarea id="textInput">ሰላም ለኢትዮጵያ!
+እውቀት የለውጥ መሠረት ነው።</textarea>
+
+  <!-- Amharic Virtual Keyboard Quick Bar -->
+  <label>አብሮ የተሰራ የአማርኛ ኪቦርድ (Quick Fidel)</label>
+  <div class="keyboard-bar">
+   <button class="key-btn" onclick="insertFidel('ሀ')">ሀ</button>
+   <button class="key-btn" onclick="insertFidel('ለ')">ለ</button>
+   <button class="key-btn" onclick="insertFidel('ሐ')">ሐ</button>
+   <button class="key-btn" onclick="insertFidel('መ')">መ</button>
+   <button class="key-btn" onclick="insertFidel('ሰ')">ሰ</button>
+   <button class="key-btn" onclick="insertFidel('ረ')">ረ</button>
+   <button class="key-btn" onclick="insertFidel('በ')">በ</button>
+   <button class="key-btn" onclick="insertFidel('ተ')">ተ</button>
+   <button class="key-btn" onclick="insertFidel('አ')">አ</button>
+   <button class="key-btn" onclick="insertFidel('ከ')">ከ</button>
+   <button class="key-btn" onclick="insertFidel('ወ')">ወ</button>
+   <button class="key-btn" onclick="insertFidel('ዐ')">ዐ</button>
+   <button class="key-btn" onclick="insertFidel('ዘ')">ዘ</button>
+   <button class="key-btn" onclick="insertFidel('የ')">የ</button>
+   <button class="key-btn" onclick="insertFidel('ደ')">ደ</button>
+   <button class="key-btn" onclick="insertFidel('ገ')">ገ</button>
+   <button class="key-btn" onclick="insertFidel('ጠ')">ጠ</button>
+   <button class="key-btn" onclick="insertFidel('ጰ')">ጰ</button>
+   <button class="key-btn" onclick="insertFidel('ጸ')">ጸ</button>
+   <button class="key-btn" onclick="insertFidel('ፈ')">ፈ</button>
+   <button class="key-btn" onclick="insertFidel('ፕ')">ፕ</button>
+  </div>
+
+  <label for="subInput">ተጨማሪ ጽሑፍ (አማራጭ)</label>
+  <input id="subInput" value="By Sami Dolphin">
+
+  <div class="grid2">
+   <div class="field"><label>ፎንት</label><select id="fontSelect"><option value="'Noto Sans Ethiopic',sans-serif">Noto Sans Ethiopic</option><option value="'Noto Serif Ethiopic',serif">Noto Serif Ethiopic</option><option value="'Abyssinica SIL',serif">Abyssinica SIL</option><option value="serif">System Serif</option><option value="sans-serif">System Sans</option></select></div>
+   <div class="field"><label>መጠን <span id="sizeVal">42</span>px</label><input id="sizeInput" type="range" min="18" max="90" value="42"></div>
+   <div class="field"><label>የጽሑፍ ቀለም</label><input id="textColor" type="color" value="#ffffff"></div>
+   <div class="field"><label>የተጨማሪ ጽሑፍ ቀለም</label><input id="subColor" type="color" value="#ffffff"></div>
+   <div class="field"><label>አቀማመጥ</label><select id="alignSelect"><option value="center">መሃል</option><option value="right">ቀኝ</option><option value="left">ግራ</option></select></div>
+   <div class="field"><label>ውፍረት</label><select id="weightSelect"><option value="400">መደበኛ</option><option value="600">መካከለኛ</option><option value="700">ወፍራም</option><option value="800" selected>በጣም ወፍራም</option><option value="900">ጠንካራ</option></select></div>
+  </div>
+
+  <h3>የጀርባ ቅጥ</h3>
+  <div class="presets">
+   <button class="preset active" data-bg="goldbg">Navy & Gold</button>
+   <button class="preset" data-bg="bluebg">Blue Media</button>
+   <button class="preset" data-bg="lightbg">Light</button>
+   <button class="preset" data-bg="sunset">Sunset</button>
+   <button class="preset" data-bg="plain">White</button>
+   <button class="preset" data-bg="custom">Custom</button>
+  </div>
+  <label>የራስህ የጀርባ ቀለም</label><input id="bgColor" type="color" value="#102b4e">
+
+  <h3>የጽሑፍ ተፅዕኖ</h3>
+  <div class="presets">
+   <button class="preset active" data-effect="normal">Normal</button>
+   <button class="preset" data-effect="threeD">3D</button>
+   <button class="preset" data-effect="glow">Glow</button>
+   <button class="preset" data-effect="outline">Outline</button>
+  </div>
+
+  <label class="check"><input id="ornaments" type="checkbox" checked> የማስዋቢያ ምልክቶች አሳይ</label>
+  <label for="uploadFont">የራስህን TTF/OTF ፎንት ጫን</label><input id="uploadFont" type="file" accept=".ttf,.otf,.woff,.woff2">
+  
+  <div class="actions">
+   <button class="primary" id="downloadBtn">⬇ PNG አውርድ</button>
+   <button class="secondary" id="copyBtn">ጽሑፍ ኮፒ</button>
+  </div>
+  <p class="smallnote">Sami Amharic Fonts Studio · ሙሉ የአማርኛ ዲዛይን መሣሪያ።</p>
+ </aside>
+
+ <section class="panel">
+  <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
+   <h2 style="margin:0">👁️ የዲዛይን ቅድመ እይታ</h2><span id="count" class="smallnote">0 ቁምፊ</span>
+  </div>
+  <div class="canvas-wrap">
+   <div id="artboard" class="goldbg">
+    <span class="ornament o1">✦</span>
+    <span class="ornament o2">✧</span>
+    <div id="mainText">ሰላም ለኢትዮጵያ!
+እውቀት የለውጥ መሠረት ነው።</div>
+    <div id="subText">By Sami Dolphin</div>
+   </div>
+  </div>
+  <p class="smallnote">የምስሉ መጠን 1600 × 1000 px ነው። ለፌስቡክ ፖስተር እና ለማስታወቂያዎች በከፍተኛ ጥራት ይወርዳል።</p>
+ </section>
+</div>
+</section>
+
+<!-- 2. FONTS SECTION -->
+<section class="section" id="fonts">
+<div class="panel">
+ <h2>🔤 የፎንት ላይብረሪ</h2>
+ <p class="smallnote">ከታች ያሉትን ፎንቶች በመምረጥ በዲዛይን ስቱዲዮ ውስጥ በቀጥታ መጠቀም ይችላሉ።</p>
+ <div class="fontlist" id="fontLibrary"></div>
+</div>
+</section>
+
+<!-- 3. TEMPLATES SECTION -->
+<section class="section" id="templates">
+<div class="panel">
+ <h2>🎨 ፈጣን የዲዛይን ቴምፕሌቶች</h2>
+ <div id="gallery">
+  <div class="gallerycard"><div class="sample" style="background:linear-gradient(135deg,#102b4e,#b17a12);color:white">ዜና እና መረጃ</div><b>News / Media</b><p class="smallnote">ለዜና ርዕስና ማስታወቂያ</p><button class="secondary useTemplate" data-template="news">ይህን ተጠቀም</button></div>
+  <div class="gallerycard"><div class="sample" style="background:linear-gradient(135deg,#572d45,#e6b84a);color:white">መልካም ቀን</div><b>Greeting</b><p class="smallnote">ለሰላምታና ልዩ ቀናት</p><button class="secondary useTemplate" data-template="greeting">ይህን ተጠቀም</button></div>
+  <div class="gallerycard"><div class="sample" style="background:linear-gradient(135deg,#071b36,#1769aa);color:white">አዲስ ሀሳብ</div><b>Quote / Inspiration</b><p class="smallnote">ለጥቅስና የሃሳብ መልዕክት</p><button class="secondary useTemplate" data-template="quote">ይህን ተጠቀም</button></div>
+ </div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 Sami Amharic Fonts Studio · Sami Dolphin</footer>
+
+<script>
+const $=id=>document.getElementById(id),art=$('artboard'),mainText=$('mainText'),subText=$('subText');
+let bg='goldbg',effect='normal';
+
+function update(){
+ mainText.textContent=$('textInput').value;
+ subText.textContent=$('subInput').value;
+ mainText.style.fontFamily=$('fontSelect').value;
+ mainText.style.fontSize=$('sizeInput').value+'px';
+ $('sizeVal').textContent=$('sizeInput').value;
+ mainText.style.fontWeight=$('weightSelect').value;
+ mainText.style.color=$('textColor').value;
+ subText.style.color=$('subColor').value;
+ art.style.textAlign=$('alignSelect').value;
+ art.className=bg+(effect==='normal'?'':' '+effect);
+ art.style.background=bg==='custom'?'linear-gradient(135deg,'+$('bgColor').value+',#102b4e)': '';
+ art.querySelectorAll('.ornament').forEach(x=>x.style.display=$('ornaments').checked?'block':'none');
+ $('count').textContent=[...$('textInput').value].length+' ቁምፊ';
+}
+
+// Virtual keyboard helper function
+function insertFidel(char) {
+  const input = $('textInput');
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  const val = input.value;
+  input.value = val.substring(0, start) + char + val.substring(end);
+  input.selectionStart = input.selectionEnd = start + char.length;
+  input.focus();
+  update();
+}
+
+['textInput','subInput','fontSelect','sizeInput','weightSelect','textColor','subColor','alignSelect','bgColor','ornaments'].forEach(id=>$(id).addEventListener('input',update));
+
+document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>{
+ bg=b.dataset.bg;
+ document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('active',x===b));
+ update();
+}));
+
+document.querySelectorAll('[data-effect]').forEach(b=>b.addEventListener('click',()=>{
+ effect=b.dataset.effect;
+ document.querySelectorAll('[data-effect]').forEach(x=>x.classList.toggle('active',x===b));
+ update();
+}));
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+}));
+
+const fonts=[["Noto Sans Ethiopic","'Noto Sans Ethiopic',sans-serif"],["Noto Serif Ethiopic","'Noto Serif Ethiopic',serif"],["Abyssinica SIL","'Abyssinica SIL',serif"],["System Serif","serif"],["System Sans","sans-serif"]];
+fonts.forEach(([name,value])=>{
+ let b=document.createElement('div');b.className='fontcard';
+ b.innerHTML='<b>'+name+'</b><span style="font-family:'+value+'">አማርኛ ፊደል</span>';
+ b.onclick=()=>{ $('fontSelect').value=value; update(); document.querySelector('[data-tab="studio"]').click(); };
+ $('fontLibrary').appendChild(b);
+});
+
+$('uploadFont').addEventListener('change',async e=>{
+ let f=e.target.files[0];if(!f)return;
+ let url=URL.createObjectURL(f),name='UserFont'+Date.now();
+ try{
+  let face=new FontFace(name,`url(${url})`);
+  await face.load();
+  document.fonts.add(face);
+  let o=new Option(f.name,`'${name}',sans-serif`);
+  $('fontSelect').add(o);
+  $('fontSelect').value=o.value;
+  update();
+ }catch(_){alert('ፎንቱን መጫን አልተቻለም።')}
+});
+
+document.querySelectorAll('.useTemplate').forEach(b=>b.onclick=()=>{
+ let t=b.dataset.template;
+ if(t==='news'){$('textInput').value='የዛሬ ዜና\nአዳዲስ መረጃዎች';$('subInput').value='Metehara News';bg='goldbg';effect='threeD'}
+ if(t==='greeting'){$('textInput').value='መልካም ቀን!\nሰላምና ደስታ ይሁን';$('subInput').value='By Sami Dolphin';bg='sunset';effect='glow'}
+ if(t==='quote'){$('textInput').value='እውቀት የለውጥ መሠረት ነው።';$('subInput').value='የዕለቱ ሃሳብ';bg='bluebg';effect='outline'}
+ document.querySelector('[data-tab="studio"]').click();
+ document.querySelectorAll('[data-bg]').forEach(x=>x.classList.toggle('active',x.dataset.bg===bg));
+ document.querySelectorAll('[data-effect]').forEach(x=>x.classList.toggle('active',x.dataset.effect===effect));
+ update();
+});
+
+$('copyBtn').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText($('textInput').value);
+  $('copyBtn').textContent='ተኮፒዷል ✓';
+  setTimeout(()=>$('copyBtn').textContent='ጽሑፍ ኮፒ',1400);
+ }catch(_){alert('ኮፒ ማድረግ አልተቻለም')}
+};
+
+$('downloadBtn').onclick=async()=>{
+ await document.fonts.ready;
+ const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=1000;
+ let c=canvas.getContext('2d');
+ 
+ if(bg==='goldbg'){let g=c.createLinearGradient(0,0,1600,1000);g.addColorStop(0,'#102b4e');g.addColorStop(.55,'#1b5275');g.addColorStop(1,'#b17a12');c.fillStyle=g;}
+ else if(bg==='bluebg'){let g=c.createLinearGradient(0,0,1600,1000);g.addColorStop(0,'#071b36');g.addColorStop(1,'#1769aa');c.fillStyle=g;}
+ else if(bg==='sunset'){let g=c.createLinearGradient(0,0,1600,1000);g.addColorStop(0,'#572d45');g.addColorStop(.55,'#c46a3c');g.addColorStop(1,'#e6b84a');c.fillStyle=g;}
+ else if(bg==='custom'){let g=c.createLinearGradient(0,0,1600,1000);g.addColorStop(0,$('bgColor').value);g.addColorStop(1,'#102b4e');c.fillStyle=g;}
+ else if(bg==='lightbg'){let g=c.createLinearGradient(0,0,1600,1000);g.addColorStop(0,'#fff');g.addColorStop(1,'#dceaf5');c.fillStyle=g;}
+ else{c.fillStyle='#fff';}
+ c.fillRect(0,0,1600,1000);
+
+ if($('ornaments').checked){
+  c.fillStyle='#ffffff70';c.font='70px serif';
+  c.fillText('✦',110,145);c.fillText('✧',1430,880);
+ }
+
+ let lines=$('textInput').value.split('\n'), size=Number($('sizeInput').value)*1.8, lh=size*1.4;
+ let baseY=(1000-(lines.length*lh+60))/2 + lh*.8;
+ c.textAlign=$('alignSelect').value; c.textBaseline='middle';
+ let x=c.textAlign==='left'?130:c.textAlign==='right'?1470:800;
+
+ c.font=`${$('weightSelect').value} ${size}px ${$('fontSelect').value}`;
+ c.fillStyle=$('textColor').value;
+
+ lines.forEach((line,i)=>{
+  let y=baseY + (i*lh);
+  if(effect==='threeD'){c.shadowColor='#0009';c.shadowBlur=8;c.shadowOffsetX=6;c.shadowOffsetY=8;}
+  else if(effect==='glow'){c.shadowColor='#ffe08a';c.shadowBlur=24;}
+  else{c.shadowColor='transparent';c.shadowBlur=0;}
+  
+  if(effect==='outline'){c.lineWidth=3;c.strokeStyle='#e6b84a';c.strokeText(line,x,y,1340);}
+  c.fillText(line,x,y,1340);
+ });
+
+ c.shadowColor='transparent';c.shadowBlur=0;
+ c.font='600 32px "Noto Sans Ethiopic",sans-serif';
+ c.textAlign='center';
+ c.fillStyle=$('subColor').value;
+ c.fillText($('subInput').value, 800, baseY + (lines.length*lh) + 15, 1300);
+
+ let a=document.createElement('a');
+ a.download='sami-amharic-poster.png';
+ a.href=canvas.toDataURL('image/png');
+ a.click();
+};
+
+update();
+</script>
+</body>
+</html>
